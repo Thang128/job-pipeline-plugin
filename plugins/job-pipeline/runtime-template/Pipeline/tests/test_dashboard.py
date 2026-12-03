@@ -127,6 +127,17 @@ const doc = {
   getElementById(id) { if (!elements.has(id)) elements.set(id, new Element()); return elements.get(id); },
   querySelectorAll(selector) { return selector === '[data-onboarding-required]' ? [this.getElementById('save-settings'), this.getElementById('apply-action')] : []; }
 };
+dashboard.renderSummary(doc, {total_jobs: 5, by_status: {needs_user: 2, shortlisted: 3, skipped: 0}});
+const breakdown = doc.getElementById('status-breakdown');
+assert.equal(breakdown.children.length, 2);
+assert.equal(breakdown.children[0].children[0].textContent, 'Shortlisted');
+const meter = breakdown.children[1].children[1];
+assert.equal(meter.max, 5);
+assert.equal(meter.value, 2);
+assert.equal(meter.attributes['aria-label'], 'Needs user');
+dashboard.renderSummary(doc, {total_jobs: 0, by_status: {}});
+assert.equal(breakdown.children.length, 1);
+assert.match(breakdown.children[0].textContent, /No jobs tracked/);
 dashboard.renderOnboarding(doc, {ready: false, missing: ['master_cv', '<img src=x onerror=alert(1)>']});
 assert.equal(doc.getElementById('onboarding-banner').hidden, false);
 assert.equal(doc.getElementById('onboarding-banner').textContent, 'Onboarding required: master_cv, <img src=x onerror=alert(1)>');
@@ -268,6 +279,7 @@ def test_dashboard_assets_contain_no_embedded_candidate_state_or_unsafe_html_sin
     combined = "\n".join(path.read_text(encoding="utf-8") for path in assets)
     forbidden = ("candidate_owner", "current employer", "innerHTML", "outerHTML", "insertAdjacentHTML", "document.write")
     assert all(item.casefold() not in combined.casefold() for item in forbidden)
-    assert "JOB PIPELINE STARTER" in combined
+    assert "Job Pipeline" in combined
+    assert "status-breakdown" in combined and "renderBreakdown" in combined
     assert "needs_user" in combined
     json.dumps(combined)

@@ -195,8 +195,28 @@
     return payload;
   }
 
+  function renderBreakdown(doc, summary) {
+    const panel = doc.getElementById("status-breakdown");
+    if (!panel) return;
+    clear(panel);
+    const counts = Object.entries(summary.by_status).filter(([, count]) => count > 0)
+      .sort((a, b) => b[1] - a[1]);
+    if (!counts.length) panel.append(element(doc, "p", "No jobs tracked yet. Set your strategy, then ask your assistant to find openings."));
+    for (const [status, count] of counts) {
+      const row = element(doc, "div", undefined, "status-row");
+      const label = helpers.statusLabel(status);
+      const bar = element(doc, "meter");
+      bar.max = Math.max(1, summary.total_jobs, count);
+      bar.value = count;
+      bar.setAttribute("aria-label", label);
+      row.append(element(doc, "span", label), bar, element(doc, "strong", count));
+      panel.append(row);
+    }
+  }
+
   function renderSummary(documentObject, raw) {
     const summary = helpers.normalizeSummaries(raw);
+    renderBreakdown(documentObject, summary);
     const container = documentObject.getElementById("summary-cards");
     clear(container);
     [["Jobs", summary.total_jobs], ["Applied today", summary.applied_today], ["Needs user", summary.by_status.needs_user || 0]].forEach(([label, value]) => {
@@ -210,7 +230,7 @@
     const page = Number.isInteger(payload.page) ? payload.page : 1;
     const pages = Number.isInteger(payload.pages) ? payload.pages : 0;
     const total = Number.isInteger(payload.total) ? payload.total : 0;
-    documentObject.getElementById(`${prefix}-page`).textContent = `Page ${page} of ${pages} · ${total} total`;
+    documentObject.getElementById(`${prefix}-page`).textContent = `Page ${page} of ${Math.max(1, pages)} · ${total} total`;
     documentObject.getElementById(`${prefix}-previous`).disabled = page <= 1;
     documentObject.getElementById(`${prefix}-next`).disabled = pages === 0 || page >= pages;
   }
@@ -220,6 +240,7 @@
     jobsPage = payload.page;
     const container = documentObject.getElementById("job-list");
     clear(container);
+    if (!payload.items.length) container.append(element(documentObject, "p", "No jobs here yet. Ask your assistant to search using your strategy."));
     payload.items.forEach((job) => container.append(createJobCard(documentObject, job)));
     renderPagination(documentObject, "jobs", payload);
   }
@@ -229,6 +250,7 @@
     historyPage = payload.page;
     const container = documentObject.getElementById("history-list");
     clear(container);
+    if (!payload.items.length) container.append(element(documentObject, "p", "Saved strategy changes will appear here."));
     payload.items.forEach((revision) => {
       const row = element(documentObject, "article", undefined, "history-row");
       row.append(element(documentObject, "strong", `Version ${revision.version}`), element(documentObject, "span", revision.reason));
@@ -344,6 +366,7 @@
     refreshDashboardState,
     renderPagination,
     renderOnboarding,
+    renderSummary,
     renderSettings,
     startDashboard,
   };

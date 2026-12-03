@@ -1,6 +1,6 @@
 # How Job Pipeline works
 
-This describes v0.1.0. It is a local engine guided by an AI assistant. The assistant uses the host's tools; Python validates and stores state. Installing the plugin alone does not search or submit.
+This describes v0.2.0. It is a local engine guided by an AI assistant. The assistant uses the host's tools; Python validates and stores state. Installing the plugin alone does not search or submit.
 
 ```mermaid
 flowchart LR

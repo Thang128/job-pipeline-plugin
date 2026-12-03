@@ -1,5 +1,14 @@
 # Validation
 
+## Version 0.2.0, Windows, 3 December 2026
+
+- Full suite passed 666 tests in 507.01 seconds. A separate focused run passed 33 distribution and dashboard tests, including the added status chart assertions.
+- Strict Claude plugin and marketplace validation passed. Release inventory and staged privacy checks passed.
+- Chrome rendered Overview, Strategy, Jobs and History at 390, 768 and 1160 pixels without horizontal overflow. Screenshots use fictional listings and simulated dashboard responses.
+- This release changes dashboard presentation. No live accounts, submissions or host installation were tested for this update.
+
+## Previous release
+
 Version 0.1.0, verified on Windows on 25 October 2026. **666 distinct test cases have passing coverage.** Tests used a fresh Python 3.11 environment with the pinned public dependencies and isolated synthetic workspaces.
 
 ## Test evidence

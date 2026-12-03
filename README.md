@@ -2,9 +2,18 @@
 
 A reusable local job-search and application workflow for Claude and Codex. One engine, one private workspace, and the same rules on both hosts.
 
-**Version:** 0.1.0. **Execution:** Windows-first. **Default:** `review_only`, daily submission cap **0**. Installing the plugin creates no schedule and submits nothing.
+**Version:** 0.2.0. **Execution:** Windows-first. **Default:** `review_only`, daily submission cap **0**. Installing the plugin creates no schedule and submits nothing.
 
 See the [plugin guide](plugins/job-pipeline/README.md), [how it works](plugins/job-pipeline/docs/HOW_IT_WORKS.md), and [review checklist](plugins/job-pipeline/docs/REVIEW_CHECKLIST.md).
+
+## Dashboard in 0.2.0
+
+See application counts by status, spot work waiting for you and review job cards on desktop or mobile. Open the local dashboard with `Start-Dashboard.ps1` in your workspace.
+
+![Dashboard with fictional jobs](https://github.com/Thang128/job-pipeline-plugin/releases/download/v0.2.0/dashboard.png)
+
+**Upgrading an existing 0.1.0 workspace**
+Update the plugin in your host. Existing workspaces keep their own dashboard copy. Stop the dashboard, back up your workspace, then copy only `job-pipeline.html`, `dashboard.css` and `dashboard.js` from `plugins/job-pipeline/runtime-template/Pipeline/` into your workspace’s `Pipeline/` folder. Merge any local edits first. Restart and refresh. Keep your existing database, settings and documents.
 
 ## Install the plugin
 

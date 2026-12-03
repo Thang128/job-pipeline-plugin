@@ -21,7 +21,7 @@ def test_both_hosts_use_same_plugin_identity_and_skills():
     portable = json.loads((PLUGIN / "plugin.json").read_text(encoding="utf-8"))
     claude = json.loads((PLUGIN / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8"))
     assert portable["name"] == claude["name"] == "job-pipeline"
-    assert portable["version"] == claude["version"] == "0.1.0"
+    assert portable["version"] == claude["version"] == "0.2.0"
     assert {p.parent.name for p in (PLUGIN / "skills").glob("*/SKILL.md")} == {
         "setup", "search", "tailor", "apply", "vie", "status", "explain"
     }
@@ -85,7 +85,7 @@ def test_release_archives_have_verified_content_manifest(tmp_path):
     source = tmp_path / "source"
     plugin = source / "plugins/job-pipeline"
     plugin.mkdir(parents=True)
-    (plugin / "plugin.json").write_text('{"name":"job-pipeline","version":"0.1.0"}')
+    (plugin / "plugin.json").write_text('{"name":"job-pipeline","version":"0.2.0"}')
     (source / "release-files.json").write_text(json.dumps(["plugins/job-pipeline/plugin.json", "release-files.json"]))
     results = release.build_release(source, tmp_path / "release")
     assert len(results) == 3

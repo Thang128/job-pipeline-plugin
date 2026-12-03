@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.0 — 2026-12-03
+
+- Redesigned the local dashboard with status counts, responsive strategy fields, clearer navigation and empty states. See the repository README for existing workspace upgrades.
+
 ## 0.1.0 — 2026-10-25
 
 - Added shared Claude/OpenAI manifests, marketplace catalogs and seven workflows.

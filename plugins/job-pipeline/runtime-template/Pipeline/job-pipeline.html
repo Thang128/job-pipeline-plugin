@@ -9,7 +9,7 @@
 <body>
   <div class="app-shell">
     <aside class="sidebar" aria-label="Dashboard navigation">
-      <p class="brand">JOB PIPELINE STARTER</p>
+      <p class="brand">Job Pipeline</p>
       <nav>
         <button type="button" aria-label="Show overview" aria-controls="overview-view" aria-current="page" data-view="overview-view">Overview</button>
         <button type="button" aria-label="Show strategy" aria-controls="strategy-view" data-view="strategy-view">Strategy</button>
@@ -19,16 +19,17 @@
       <p id="connection-status" role="status">Local dashboard</p>
     </aside>
     <main>
-      <header><h1>Job Pipeline Starter</h1></header>
+      <header><h1>Job Pipeline</h1><span>Personal workspace</span></header>
       <div id="onboarding-banner" class="banner" role="status" aria-live="polite" hidden></div>
 
       <section class="view" id="overview-view" aria-labelledby="overview-heading">
-        <h2 id="overview-heading">Overview</h2>
+        <h2 id="overview-heading">Overview</h2><p class="intro">See where your applications stand and what needs your attention.</p>
         <div id="summary-cards" class="summary-grid" aria-live="polite"></div>
+        <section class="breakdown"><h3>Jobs by status</h3><div id="status-breakdown"></div></section>
       </section>
 
       <section class="view" id="strategy-view" aria-labelledby="strategy-heading" hidden>
-        <h2 id="strategy-heading">Strategy</h2>
+        <h2 id="strategy-heading">Strategy</h2><p class="intro">Set your search priorities. Preview matches before saving changes.</p>
         <p id="settings-version">Version 0</p>
         <form id="settings-form">
           <fieldset><legend>Role families</legend><div id="role-rows"></div><button id="add-role" type="button" aria-label="Add role family">Add role</button></fieldset>
@@ -61,7 +62,7 @@
       </section>
 
       <section class="view" id="jobs-view" aria-labelledby="jobs-heading" hidden>
-        <h2 id="jobs-heading">Jobs</h2>
+        <h2 id="jobs-heading">Jobs</h2><p class="intro">Review each opportunity and open the original listing.</p>
         <div id="job-list" class="job-list"></div>
         <div class="actions">
           <button id="jobs-previous" type="button" aria-label="Previous jobs page">Previous</button>
@@ -71,7 +72,7 @@
       </section>
 
       <section class="view" id="history-view" aria-labelledby="history-heading" hidden>
-        <h2 id="history-heading">Settings history</h2>
+        <h2 id="history-heading">Settings history</h2><p class="intro">Review previous search settings and restore an earlier version.</p>
         <div id="history-list"></div>
         <div class="actions">
           <button id="history-previous" type="button" aria-label="Previous history page">Previous</button>
